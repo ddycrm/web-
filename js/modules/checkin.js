@@ -888,7 +888,10 @@
     const weekdayLabels = isChinese()
       ? ["日", "一", "二", "三", "四", "五", "六"]
       : ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-    const weeklyRecap = getWeeklyRecap(data, today, weekdayLabels, badges);
+    const weeklyWeekdayLabels = isChinese()
+      ? ["一", "二", "三", "四", "五", "六", "日"]
+      : ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+    const weeklyRecap = getWeeklyRecap(data, today, weeklyWeekdayLabels, badges);
 
     const weeklyDayCells = weeklyRecap.days
       .map((day) => {
@@ -906,14 +909,14 @@
             <span class="checkin-week-day-dot" aria-hidden="true">
               ${day.checked ? "✓" : day.day}
             </span>
-            <span class="checkin-week-day-mood ${day.moodCustom ? `checkin-mood-tone-${day.moodTone}` : ""}" aria-hidden="true">${day.moodIcon || "·"}</span>
+            <span class="checkin-week-day-mood ${day.moodCustom ? `checkin-mood-tone-${day.moodTone}` : ""}" aria-hidden="true">${day.moodIcon ? window.SZUUI.escapeHtml(day.moodIcon) : "·"}</span>
           </div>
         `;
       })
       .join("");
 
     const weeklyFavoriteMood = weeklyRecap.favoriteMood
-      ? `${weeklyRecap.favoriteMood.icon} ${window.SZUUI.escapeHtml(
+      ? `${window.SZUUI.escapeHtml(weeklyRecap.favoriteMood.icon)} ${window.SZUUI.escapeHtml(
           isChinese() ? weeklyRecap.favoriteMood.zh : weeklyRecap.favoriteMood.en
         )}`
       : text("No mood yet", "暂无记录");
