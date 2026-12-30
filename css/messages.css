@@ -709,6 +709,10 @@ body:has(.msg-shell) #topNotifBadge:not(.hidden) {
     padding-inline: 2px;
     font-size: .64rem;
   }
+
+  #mobileNav > .mobile-nav-btn[data-msg-notifications] {
+    flex-grow: 1.5;
+  }
 }
 
 @container msg-center (max-width: 540px) {

@@ -556,7 +556,7 @@
           menu.querySelector("[data-msg-notifications]")?.focus({ preventScroll: true });
         });
       }
-      notifications.children[1].textContent = mobile ? label("Alerts", "通知") : alertsLabel;
+      notifications.children[1].textContent = alertsLabel;
       const badge = notifications.children[2];
       badge.hidden = !unread;
       badge.textContent = unread > 9 && mobile ? "9+" : unread;
