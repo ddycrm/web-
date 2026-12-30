@@ -458,31 +458,33 @@
             </div>`
       }
 
-      <div class="feed-toolbar">
-        <div class="segmented-tabs" role="tablist">
-          <button type="button" class="seg-tab ${ui.feedTab === "all" ? "active" : ""}" data-feed-tab="all">${t("tabAll")}</button>
-          <button type="button" class="seg-tab ${ui.feedTab === "following" ? "active" : ""}" data-feed-tab="following">${t("tabFollowing")}</button>
-          <button type="button" class="seg-tab ${ui.feedTab === "trending" ? "active" : ""}" data-feed-tab="trending">🔥 ${t("tabTrending")}</button>
+      <div class="feed-controls">
+        <div class="feed-toolbar">
+          <div class="segmented-tabs" role="tablist">
+            <button type="button" class="seg-tab ${ui.feedTab === "all" ? "active" : ""}" data-feed-tab="all">${t("tabAll")}</button>
+            <button type="button" class="seg-tab ${ui.feedTab === "following" ? "active" : ""}" data-feed-tab="following">${t("tabFollowing")}</button>
+            <button type="button" class="seg-tab ${ui.feedTab === "trending" ? "active" : ""}" data-feed-tab="trending">🔥 ${t("tabTrending")}</button>
+          </div>
+          ${
+            ui.feedTab !== "trending"
+              ? `<select class="sort-select" id="feedSortSelect" aria-label="Sort posts">
+                  <option value="latest" ${ui.sort === "latest" ? "selected" : ""}>${t("sortLatest")}</option>
+                  <option value="hot" ${ui.sort === "hot" ? "selected" : ""}>${t("sortHot")}</option>
+                </select>`
+              : ""
+          }
         </div>
-        ${
-          ui.feedTab !== "trending"
-            ? `<select class="sort-select" id="feedSortSelect" aria-label="Sort posts">
-                <option value="latest" ${ui.sort === "latest" ? "selected" : ""}>${t("sortLatest")}</option>
-                <option value="hot" ${ui.sort === "hot" ? "selected" : ""}>${t("sortHot")}</option>
-              </select>`
-            : ""
-        }
-      </div>
 
-      <div class="topic-strip" role="list">
-        ${allTopics
-          .map(
-            (tp) =>
-              `<button type="button" class="chip ${ui.topic === tp ? "active" : ""}" data-topic="${escapeHtml(tp)}">${
-                tp === "ALL" ? t("topicAll") : escapeHtml(tp)
-              }</button>`
-          )
-          .join("")}
+        <div class="topic-strip" role="list">
+          ${allTopics
+            .map(
+              (tp) =>
+                `<button type="button" class="chip ${ui.topic === tp ? "active" : ""}" data-topic="${escapeHtml(tp)}">${
+                  tp === "ALL" ? t("topicAll") : escapeHtml(tp)
+                }</button>`
+            )
+            .join("")}
+        </div>
       </div>
 
       ${renderPostListSection(posts, hotTopIds, me)}
